@@ -105,3 +105,26 @@ npm run preview
 - **Hidden-name trainers**: Two trainers (`Cyber Security Trainer` 3+ yrs and `Data Science Trainer` 3+ yrs) had their names obscured in the reference screenshots and are left with `name: ''` so they are hidden from the UI until confirmed.
 - **Technical Skills & Industry Experience**: Populated for `Mohit Pathak`; left empty (`[]`) for other trainers until confirmed from the live profile popups (empty blocks are automatically hidden in `MentorModal`).
 - **Trainer Photos**: Initials avatars on a blue gradient are rendered until official photos are placed at `src/assets/mentors/<slug>.jpg`.
+
+### Mentor Photo Folder & Expected Filenames (`public/mentors/`)
+Because `src/data/mentors.js` references `/mentors/<slug>.png`, Vite serves these files from `public/mentors/`:
+- `public/mentors/mohit-pathak.png` (Mohit Pathak)
+- `public/mentors/sarim-shaikh.png` (Sarim Shaikh)
+- `public/mentors/manish-mishra.png` (Manish Mishra)
+- `public/mentors/mangesh-sambare.png` (Mangesh Sambare)
+- `public/mentors/mohit-urkunde.png` (Mohit Urkunde)
+- `public/mentors/sachin-jha.png` (Sachin Jha)
+- `public/mentors/hariom-soni.png` (Hariom Soni)
+- `public/mentors/trishita-paul.png` (Trishita Paul)
+- `public/mentors/dharmendra-mandal.png` (Dharmendra Mandal)
+- `public/mentors/manushree-sahay.png` (Manushree Sahay)
+- `public/mentors/sakshi-mahipal.png` (Sakshi Mahipal)
+- `public/mentors/sandeep-kaur-sidhu.png` (Sandeep Kaur Sidhu)
+- `public/mentors/yuga-panghate.png` (Yuga Panghate)
+- `public/mentors/mohd-tarique-ishtiyaque-ansari.png` (Mohd Tarique Ishtiyaque Ansari)
+- `public/mentors/gaurav-patil.png` (Gaurav Patil)
+- `public/mentors/saurabh-vapre.png` (Saurabh Vapre)
+- `public/mentors/shubham-gadekar.png` (Shubham Gadekar)
+- `public/mentors/vaibhav-kodape.png` (Vaibhav Kodape)
+- `public/mentors/rishabh-rathore.png` (Rishabh Rathore)
+- `public/mentors/mansi-yadav.png` (Mansi Yadav)
