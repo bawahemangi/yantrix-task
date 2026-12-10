@@ -112,13 +112,11 @@ export default function Navbar() {
     }
   };
 
-  const isHeroTop = pathname === '/' && !scrolled;
-
   return (
     <>
-      <header className={`nav ${isHeroTop ? 'nav--hero' : ''} ${scrolled ? 'is-scrolled' : ''}`} id="top" ref={ref}>
+      <header className={`nav ${scrolled ? 'is-scrolled' : ''}`} id="top" ref={ref}>
         <div className="container nav__in">
-          <Logo variant={isHeroTop ? 'dark' : 'light'} />
+          <Logo variant="light" />
           <nav aria-label="Primary" className="nav__links">
             <ul className="nav__list">
               {navItems.map((n, idx) => {

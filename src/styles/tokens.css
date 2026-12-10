@@ -49,3 +49,11 @@
   --expert-blue: #0b4596;
   --expert-lime: #e6ff2e;
 }
+
+/* Deeper Navy-to-Royal Gradient & Accent Tokens */
+:root {
+  --hero-from: #040b24;
+  --hero-mid: #0a1f5c;
+  --hero-to: #1740b8;
+  --accent-glow: rgba(56, 189, 248, 0.18);
+}
