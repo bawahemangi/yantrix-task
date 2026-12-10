@@ -1,27 +1,34 @@
 import { useState } from 'react';
 import { categories, courses } from '../data/courses';
 import CourseCard from './CourseCard';
+import Tabs from './ui/Tabs';
+import SectionHeading from './ui/SectionHeading';
+
+const categoryTabs = categories.map((c) => ({ id: c, label: c }));
 
 export default function TrendingSkills() {
   const [active, setActive] = useState('All');
   const shown = active === 'All' ? courses : courses.filter((c) => c.category === active);
-  const onKey = (e) => {
-    const i = categories.indexOf(active);
-    if (e.key === 'ArrowRight') setActive(categories[(i + 1) % categories.length]);
-    if (e.key === 'ArrowLeft') setActive(categories[(i - 1 + categories.length) % categories.length]);
-  };
+
   return (
     <section className="skills" id="courses" aria-labelledby="skills-h">
       <div className="container">
-        <h2 id="skills-h">Trending skills</h2>
-        <p className="skills__sub">Pick a track and see the career programs we teach.</p>
-        <div className="tabs" role="tablist" aria-label="Course categories" onKeyDown={onKey}>
-          {categories.map((c) => (
-            <button key={c} role="tab" aria-selected={active === c} tabIndex={active === c ? 0 : -1} className={`tab ${active === c ? 'is-active' : ''}`} onClick={() => setActive(c)}>{c}</button>
-          ))}
+        <SectionHeading
+          id="skills-h"
+          eyebrow="Career-Ready Curriculum"
+          title="Trending skills & programs"
+          subtitle="Pick a track to explore the career programs we teach online and at our centres."
+        />
+        <Tabs
+          tabs={categoryTabs}
+          activeTab={active}
+          onChange={setActive}
+          ariaLabel="Course categories"
+        />
+        <div className="cards" role="tabpanel" aria-label={`${active} courses`}>
+          {shown.map((c) => <CourseCard key={c.id} course={c} />)}
         </div>
-        <div className="cards" role="tabpanel">{shown.map((c) => <CourseCard key={c.id} course={c} />)}</div>
-        <p className="skills__note">Durations are typical ranges and can vary by batch.</p>
+        <p className="skills__note">Durations are typical ranges and can vary by weekday or weekend batch.</p>
       </div>
     </section>
   );

@@ -1,15 +1,24 @@
+import Badge from './ui/Badge';
+
 export default function MegaMenu({ menu, onNavigate }) {
-  const ext = (i) => (i.external ? { target: '_blank', rel: 'noreferrer' } : {});
+  const ext = (i) => (i.external ? { target: '_blank', rel: 'noreferrer noopener' } : {});
+
   return (
-    <div className={`mega mega--${menu.layout}`}>
+    <div className={`mega mega--${menu.layout}`} role="region" aria-label="Submenu">
       <ul className="mega__grid">
         {menu.items.map((i) => {
           const Icon = i.icon;
           return (
             <li key={i.title}>
               <a className="mega__item" href={i.href} onClick={onNavigate} {...ext(i)}>
-                <span className="mega__icon"><Icon size={20} /></span>
-                <span><strong>{i.title}</strong><small>{i.desc}</small></span>
+                <span className="mega__icon"><Icon size={20} aria-hidden="true" /></span>
+                <span className="mega__text">
+                  <span className="mega__title-row">
+                    <strong>{i.title}</strong>
+                    {i.badge && <Badge variant="trending">{i.badge}</Badge>}
+                  </span>
+                  <small>{i.desc}</small>
+                </span>
               </a>
             </li>
           );
@@ -17,8 +26,18 @@ export default function MegaMenu({ menu, onNavigate }) {
       </ul>
       {menu.footer && (
         <div className="mega__foot">
-          <span>{menu.footer.text} <a href={menu.footer.href} target="_blank" rel="noreferrer">{menu.footer.link}</a></span>
-          <a className="btn btn--dark" href={menu.footer.cta.href} onClick={onNavigate}>{menu.footer.cta.label}</a>
+          <span>
+            {menu.footer.text}{' '}
+            <a href={menu.footer.href} onClick={onNavigate}>{menu.footer.link}</a>
+          </span>
+          <a
+            className="btn btn--dark btn--sm"
+            href={menu.footer.cta.href}
+            onClick={onNavigate}
+            {...(menu.footer.cta.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+          >
+            {menu.footer.cta.label}
+          </a>
         </div>
       )}
     </div>

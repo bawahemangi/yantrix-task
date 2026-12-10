@@ -5,26 +5,59 @@ import { courses } from '../data/courses';
 import { siteConfig } from '../data/siteConfig';
 import Logo from './Logo';
 import MegaMenu from './MegaMenu';
+import Badge from './ui/Badge';
 
 export default function Navbar() {
   const [open, setOpen] = useState(null);
   const [drawer, setDrawer] = useState(false);
   const [q, setQ] = useState('');
   const ref = useRef(null);
+  const navBtnRefs = useRef([]);
 
   useEffect(() => {
-    const away = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(null); };
-    const esc = (e) => { if (e.key === 'Escape') { setOpen(null); setDrawer(false); } };
+    const away = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(null);
+    };
+    const esc = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(null);
+        setDrawer(false);
+      }
+    };
     document.addEventListener('mousedown', away);
     document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); };
+    return () => {
+      document.removeEventListener('mousedown', away);
+      document.removeEventListener('keydown', esc);
+    };
   }, []);
 
   const term = q.trim().toLowerCase();
   const results = term
     ? courses.filter((c) => [c.title, c.category, ...c.tools].join(' ').toLowerCase().includes(term)).slice(0, 5)
     : [];
-  const close = () => { setOpen(null); setDrawer(false); };
+
+  const close = () => {
+    setOpen(null);
+    setDrawer(false);
+  };
+
+  const handleNavKeyDown = (e, idx) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = (idx + 1) % navItems.length;
+      navBtnRefs.current[next]?.focus();
+      setOpen(navItems[next].menu ? navItems[next].id : null);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = (idx - 1 + navItems.length) % navItems.length;
+      navBtnRefs.current[prev]?.focus();
+      setOpen(navItems[prev].menu ? navItems[prev].id : null);
+    } else if (e.key === 'ArrowDown' && navItems[idx].menu) {
+      e.preventDefault();
+      setOpen(navItems[idx].id);
+    }
+  };
 
   return (
     <header className="nav" id="top" ref={ref}>
@@ -32,52 +65,125 @@ export default function Navbar() {
         <Logo />
         <nav aria-label="Primary" className="nav__links">
           <ul>
-            {navItems.map((n) => (
-              <li key={n.id} onMouseEnter={() => n.menu && setOpen(n.id)} onMouseLeave={() => setOpen(null)}>
+            {navItems.map((n, idx) => (
+              <li
+                key={n.id}
+                onMouseEnter={() => n.menu && setOpen(n.id)}
+                onMouseLeave={() => setOpen(null)}
+              >
                 {n.menu ? (
-                  <button className={`nav__link ${open === n.id ? 'is-open' : ''}`} aria-expanded={open === n.id} onClick={() => setOpen(open === n.id ? null : n.id)}>
-                    {n.label}<ChevronDown size={16} />
+                  <button
+                    ref={(el) => { navBtnRefs.current[idx] = el; }}
+                    type="button"
+                    className={`nav__link ${open === n.id ? 'is-open' : ''}`}
+                    aria-expanded={open === n.id}
+                    aria-haspopup="true"
+                    onClick={() => setOpen(open === n.id ? null : n.id)}
+                    onKeyDown={(e) => handleNavKeyDown(e, idx)}
+                  >
+                    {n.label}<ChevronDown size={16} aria-hidden="true" />
                   </button>
                 ) : (
-                  <a className="nav__link" href={n.href}>{n.label}</a>
+                  <a
+                    ref={(el) => { navBtnRefs.current[idx] = el; }}
+                    className="nav__link"
+                    href={n.href}
+                    onKeyDown={(e) => handleNavKeyDown(e, idx)}
+                  >
+                    {n.label}
+                  </a>
                 )}
                 {n.menu && open === n.id && <MegaMenu menu={n.menu} onNavigate={close} />}
               </li>
             ))}
           </ul>
         </nav>
+
         <div className="search">
           <Search size={16} aria-hidden="true" />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search programs and tools" aria-label="Search programs" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search programs and tools"
+            aria-label="Search programs"
+          />
           {term && (
-            <ul className="search__results">
-              {results.length ? results.map((c) => (
-                <li key={c.id}><a href={c.url} target="_blank" rel="noreferrer" onClick={() => setQ('')}>{c.title}<small>{c.category}</small></a></li>
-              )) : <li className="search__empty">No match. Try "Python" or "security".</li>}
+            <ul className="search__results" role="listbox" aria-label="Search results">
+              {results.length ? (
+                results.map((c) => (
+                  <li key={c.id}>
+                    <a href={c.url} target="_blank" rel="noreferrer noopener" onClick={() => setQ('')}>
+                      {c.title}
+                      <small>{c.category}</small>
+                    </a>
+                  </li>
+                ))
+              ) : (
+                <li className="search__empty">No match. Try &ldquo;Python&rdquo; or &ldquo;security&rdquo;.</li>
+              )}
             </ul>
           )}
         </div>
+
         <div className="nav__actions">
-          <a className="btn btn--ghost" href={siteConfig.tel}>Enquire</a>
-          <a className="btn btn--primary" href={siteConfig.whatsapp} target="_blank" rel="noreferrer">Book free demo</a>
+          <a className="btn btn--ghost" href="#contact">Enquire</a>
+          <a className="btn btn--primary" href={siteConfig.whatsapp} target="_blank" rel="noreferrer noopener">
+            Book free demo
+          </a>
         </div>
-        <button className="burger" onClick={() => setDrawer(!drawer)} aria-label={drawer ? 'Close menu' : 'Open menu'} aria-expanded={drawer}>
-          {drawer ? <X size={22} /> : <Menu size={22} />}
+
+        <button
+          type="button"
+          className="burger"
+          onClick={() => setDrawer(!drawer)}
+          aria-label={drawer ? 'Close menu' : 'Open menu'}
+          aria-expanded={drawer}
+        >
+          {drawer ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </div>
+
       {drawer && (
-        <div className="drawer">
+        <div className="drawer" role="dialog" aria-label="Mobile navigation">
           {navItems.map((n) => (
             <details key={n.id} className="drawer__group">
               {n.menu ? (
                 <>
-                  <summary>{n.label}<ChevronDown size={16} /></summary>
-                  <ul>{n.menu.items.map((i) => <li key={i.title}><a href={i.href} onClick={close} {...(i.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{i.title}</a></li>)}</ul>
+                  <summary>{n.label}<ChevronDown size={16} aria-hidden="true" /></summary>
+                  <ul>
+                    {n.menu.items.map((i) => (
+                      <li key={i.title}>
+                        <a
+                          href={i.href}
+                          onClick={close}
+                          {...(i.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+                        >
+                          <span>{i.title}</span>
+                          {i.badge && <Badge variant="trending">{i.badge}</Badge>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </>
-              ) : <summary className="drawer__plain"><a href={n.href} onClick={close}>{n.label}</a></summary>}
+              ) : (
+                <summary className="drawer__plain">
+                  <a href={n.href} onClick={close}>{n.label}</a>
+                </summary>
+              )}
             </details>
           ))}
-          <a className="btn btn--primary drawer__cta" href={siteConfig.whatsapp} target="_blank" rel="noreferrer">Book free demo</a>
+          <div className="drawer__actions">
+            <a className="btn btn--ghost drawer__cta" href="#contact" onClick={close}>Enquire</a>
+            <a
+              className="btn btn--primary drawer__cta"
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Book free demo
+            </a>
+          </div>
         </div>
       )}
     </header>

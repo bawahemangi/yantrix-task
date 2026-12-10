@@ -1,4 +1,11 @@
-@media (max-width: 1100px) { .search { width: 200px; } .mega--two { width: 560px; } .promo__feats li:nth-child(3) { display: none; } }
+@media (max-width: 1120px) {
+  .search { width: 200px; }
+  .mega--two { width: 580px; }
+  .promo__feats li:nth-child(3) { display: none; }
+  .why-grid, .timeline__grid, .placement-steps { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
 @media (max-width: 960px) {
   .nav__links, .search, .nav__actions { display: none; }
   .burger { display: block; }
@@ -7,16 +14,31 @@
   .hero__in { grid-template-columns: 1fr; gap: 28px; }
   .hv { min-height: 360px; max-width: 480px; width: 100%; margin: 0 auto; }
   .partners__row { grid-template-columns: 1fr; }
+  .finder__box, .featured-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .stories-grid, .resources-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
 @media (max-width: 640px) {
-  .container { padding: 0 18px; }
+  .container { padding: 0 16px; }
+  .section { padding: 56px 0; }
   .promo__in { flex-wrap: wrap; gap: 12px; padding-right: 40px; }
-  .promo__main { flex: 1 1 100%; } .promo__feats li { padding: 0 12px; font-size: 14px; }
-  .promo__side { padding-left: 0; border-left: 0; } .promo__side > span { display: none; }
+  .promo__main { flex: 1 1 100%; }
+  .promo__feats li { padding: 0 12px; font-size: 14px; }
+  .promo__side { padding-left: 0; border-left: 0; }
+  .promo__side > span { display: none; }
   .hero__rows { padding-right: 0; border-right: 0; }
   .hero__cta .btn { flex: 1 1 100%; }
-  .hv { min-height: 320px; } .fc { padding: 10px 12px; font-size: 13px; }
-  .skills { padding: 56px 0; }
-  .tab { padding: 16px 18px; font-size: 15px; }
-  .cards { grid-template-columns: 1fr; }
+  .hv { min-height: 300px; }
+  .fc { padding: 10px 12px; font-size: 13px; }
+  .tab { padding: 14px 16px; font-size: 14.5px; }
+  .cards, .projects-grid, .trainers-grid { grid-template-columns: 1fr; }
+  .why-grid, .timeline__grid, .placement-steps { grid-template-columns: 1fr; }
+  .finder__box { padding: 22px 18px; }
+  .finder__panel { padding: 18px; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-card, .featured-card { padding: 20px; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .floating-actions { right: 14px; bottom: 14px; }
+  .floating-demo { padding: 10px 14px; font-size: 13.5px; }
 }
