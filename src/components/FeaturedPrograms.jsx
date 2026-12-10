@@ -1,4 +1,5 @@
-import { Clock, Layers, BarChart2, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, Layers, BarChart2, ArrowRight } from 'lucide-react';
 import { courses } from '../data/courses';
 import SectionHeading from './ui/SectionHeading';
 import Badge from './ui/Badge';
@@ -58,9 +59,9 @@ export default function FeaturedPrograms() {
 
                   <div className="featured-card__cta">
                     <a className="btn btn--primary" href="#contact">Enquire &amp; Book Demo</a>
-                    <a className="btn btn--ghost" href={course.url} target="_blank" rel="noreferrer noopener">
-                      Program page <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
+                    <Link className="btn btn--ghost" to={course.route}>
+                      Program page <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
               </Reveal>

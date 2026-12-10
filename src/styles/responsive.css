@@ -2,7 +2,7 @@
   .search { width: 200px; }
   .mega--two { width: 580px; }
   .promo__feats li:nth-child(3) { display: none; }
-  .why-grid, .timeline__grid, .placement-steps { grid-template-columns: repeat(2, 1fr); }
+  .why-grid, .timeline__grid, .placement-steps, .cp-place-grid { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -17,6 +17,13 @@
   .finder__box, .featured-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .stories-grid, .resources-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Course Page Tablet */
+  .course-nav__dl { display: none; }
+  .cp-hero__in, .cp-split, .cp-fees-grid { grid-template-columns: 1fr; }
+  .cp-who-grid, .cp-ai-grid, .cp-rel-grid { grid-template-columns: 1fr; }
+  .cp-stats { grid-template-columns: repeat(2, 1fr); }
+  .cp-cert-card { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 640px) {
@@ -33,7 +40,7 @@
   .fc { padding: 10px 12px; font-size: 13px; }
   .tab { padding: 14px 16px; font-size: 14.5px; }
   .cards, .projects-grid, .trainers-grid { grid-template-columns: 1fr; }
-  .why-grid, .timeline__grid, .placement-steps { grid-template-columns: 1fr; }
+  .why-grid, .timeline__grid, .placement-steps, .cp-place-grid { grid-template-columns: 1fr; }
   .finder__box { padding: 22px 18px; }
   .finder__panel { padding: 18px; }
   .form-row { grid-template-columns: 1fr; }
@@ -41,4 +48,26 @@
   .footer__grid { grid-template-columns: 1fr; }
   .floating-actions { right: 14px; bottom: 14px; }
   .floating-demo { padding: 10px 14px; font-size: 13.5px; }
+
+  /* Course Page Mobile */
+  .cp-hero { padding: 40px 0 52px; }
+  .cp-facts { grid-template-columns: 1fr; }
+  .chv { min-height: 240px; }
+  .chv__chip { display: none; }
+  .cp-stats { grid-template-columns: 1fr; }
+  .cp-tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .cp-dark-sec, .cp-light-sec { padding: 52px 0; }
+  .cp-page { padding-bottom: 68px; }
+  .floating-call { display: none; }
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(2, 4, 12, 0.96);
+    border-top: 1px solid var(--line-dark);
+  }
 }

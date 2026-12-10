@@ -1,49 +1,35 @@
-import AnnouncementBar from './components/AnnouncementBar';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import PartnersStrip from './components/PartnersStrip';
-import TrendingSkills from './components/TrendingSkills';
-import CourseFinder from './components/CourseFinder';
-import FeaturedPrograms from './components/FeaturedPrograms';
-import WhyYantrix from './components/WhyYantrix';
-import LearningMethodology from './components/LearningMethodology';
-import LearnByDoing from './components/LearnByDoing';
-import TrainersSection from './components/TrainersSection';
-import PlacementSupport from './components/PlacementSupport';
-import SuccessStories from './components/SuccessStories';
-import StatsBand from './components/StatsBand';
-import AboutCentres from './components/AboutCentres';
-import CorporateAndResources from './components/CorporateAndResources';
-import FaqSection from './components/FaqSection';
-import ContactSection from './components/ContactSection';
-import Footer from './components/Footer';
-import FloatingActions from './components/FloatingActions';
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import CoursePage from './pages/CoursePage';
+import NotFoundPage from './pages/NotFoundPage';
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+
+  return null;
+}
 
 export default function App() {
   return (
-    <>
-      <AnnouncementBar />
-      <Navbar />
-      <main id="main-content">
-        <Hero />
-        <PartnersStrip />
-        <TrendingSkills />
-        <CourseFinder />
-        <FeaturedPrograms />
-        <WhyYantrix />
-        <LearningMethodology />
-        <LearnByDoing />
-        <TrainersSection />
-        <PlacementSupport />
-        <SuccessStories />
-        <StatsBand />
-        <AboutCentres />
-        <CorporateAndResources />
-        <FaqSection />
-        <ContactSection />
-      </main>
-      <Footer />
-      <FloatingActions />
-    </>
+    <BrowserRouter>
+      <ScrollManager />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/courses/:slug" element={<CoursePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

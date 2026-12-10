@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Compass, RotateCcw, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { finderQuestions, recommendCourseId } from '../data/sections';
 import { courses } from '../data/courses';
@@ -84,9 +85,11 @@ export default function CourseFinder() {
                     <span>{recommended.modules}</span>
                   </div>
                   <div className="finder__result-cta">
-                    <a className="btn btn--primary" href="#contact">Book free demo for this track</a>
-                    <a className="btn btn--outline-light" href={recommended.url} target="_blank" rel="noreferrer noopener">
-                      View syllabus
+                    <Link className="btn btn--primary" to={recommended.route}>
+                      Explore program <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                    <a className="btn btn--outline-light" href="#contact">
+                      Book free demo
                     </a>
                     <button type="button" className="finder__reset" onClick={reset}>
                       <RotateCcw size={15} aria-hidden="true" /> Retake quiz

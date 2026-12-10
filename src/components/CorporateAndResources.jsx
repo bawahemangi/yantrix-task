@@ -1,11 +1,13 @@
 import { Building2, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import SectionHeading from './ui/SectionHeading';
+import { GridBackground } from './graphics/Graphics';
 
 export default function CorporateAndResources() {
   return (
     <>
       <section className="corp-band" aria-labelledby="corp-h">
+        <GridBackground />
         <div className="container corp-band__in">
           <div className="corp-band__copy">
             <span className="corp-band__eyebrow">

@@ -1,17 +1,20 @@
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { courses } from '../data/courses';
 import { siteConfig } from '../data/siteConfig';
 import logoDark from '../assets/logo-dark.png';
+import { GridBackground } from './graphics/Graphics';
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
+      <GridBackground />
+      <div className="container footer__in">
         <div className="footer__grid">
           <div className="footer__brand">
-            <a href="#top" className="footer__logo">
+            <Link to="/" className="footer__logo">
               <img src={logoDark} alt="Yantrix Technologies" height="42" />
-            </a>
+            </Link>
             <p className="footer__tagline">
               Practical IT training in Data, Cybersecurity, Embedded Systems, and Full Stack Development—built around live projects and 1-on-1 mentorship.
             </p>
@@ -28,7 +31,7 @@ export default function Footer() {
             <ul>
               {courses.map((c) => (
                 <li key={c.id}>
-                  <a href={c.url} target="_blank" rel="noreferrer noopener">{c.title}</a>
+                  <Link to={c.route}>{c.title}</Link>
                 </li>
               ))}
             </ul>
@@ -37,24 +40,24 @@ export default function Footer() {
           <div>
             <h3>Learn &amp; Placement</h3>
             <ul>
-              <li><a href="#course-finder">Course Finder Quiz</a></li>
-              <li><a href="#featured-programs">Featured Programs</a></li>
-              <li><a href="#methodology">Learning Methodology</a></li>
-              <li><a href="#learn-by-doing">Learn by Doing</a></li>
-              <li><a href="#placement">Placement Assistance</a></li>
-              <li><a href="#success-stories">Learner Stories</a></li>
+              <li><Link to="/#course-finder">Course Finder Quiz</Link></li>
+              <li><Link to="/#featured-programs">Featured Programs</Link></li>
+              <li><Link to="/#methodology">Learning Methodology</Link></li>
+              <li><Link to="/#learn-by-doing">Learn by Doing</Link></li>
+              <li><Link to="/#placement">Placement Assistance</Link></li>
+              <li><Link to="/#success-stories">Learner Stories</Link></li>
             </ul>
           </div>
 
           <div>
             <h3>Company &amp; Support</h3>
             <ul>
-              <li><a href="#about">About Yantrix</a></li>
-              <li><a href="#trainers">Trainers &amp; Mentors</a></li>
-              <li><a href="#centres">Pune &amp; Delhi Centres</a></li>
+              <li><Link to="/#about">About Yantrix</Link></li>
+              <li><Link to="/#trainers">Trainers &amp; Mentors</Link></li>
+              <li><Link to="/#centres">Pune &amp; Delhi Centres</Link></li>
               <li><a href={`${siteConfig.site}/webinars`} target="_blank" rel="noreferrer noopener">Webinars</a></li>
               <li><a href={`${siteConfig.site}/career`} target="_blank" rel="noreferrer noopener">Careers</a></li>
-              <li><a href="#faq">FAQs</a></li>
+              <li><Link to="/#faq">FAQs</Link></li>
             </ul>
           </div>
 

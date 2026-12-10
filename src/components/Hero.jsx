@@ -1,6 +1,7 @@
 import { Code2, BrainCircuit, ShieldCheck, Cpu, Monitor, Layers } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import mark from '../assets/logo-mark.png';
+import { GlossTile } from './graphics/Graphics';
 
 const cards = [
   { icon: Code2, text: 'Full Stack Development', cls: 'fc1' },
@@ -35,9 +36,9 @@ export default function Hero() {
         <div className="hv" aria-hidden="true">
           <div className="hv__disc" />
           <img className="hv__mark" src={mark} alt="" />
-          {cards.map(({ icon: Icon, text, cls }) => (
+          {cards.map(({ icon, text, cls }) => (
             <span key={text} className={`fc ${cls}`}>
-              <Icon size={24} />
+              <GlossTile icon={icon} size="sm" tilt={false} />
               <span>{text}</span>
             </span>
           ))}

@@ -1,4 +1,5 @@
-import { Clock, Layers, BarChart2, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, Layers, BarChart2, ArrowRight } from 'lucide-react';
 import Badge from './ui/Badge';
 
 export default function CourseCard({ course }) {
@@ -23,9 +24,9 @@ export default function CourseCard({ course }) {
         {course.tools.map((t) => <li key={t}>{t}</li>)}
       </ul>
       <div className="card__cta">
-        <a className="btn btn--ghost btn--sm" href={course.url} target="_blank" rel="noreferrer noopener">
-          View syllabus <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <Link className="btn btn--ghost btn--sm" to={course.route}>
+          View syllabus <ArrowRight size={14} aria-hidden="true" />
+        </Link>
         <a className="btn btn--primary btn--sm" href="#contact">Enquire</a>
       </div>
     </article>

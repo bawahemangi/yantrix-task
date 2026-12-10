@@ -7,6 +7,8 @@ export const categories = ['All', 'Data & AI', 'Cybersecurity', 'Embedded System
 export const courses = [
   {
     id: 'ds',
+    slug: 'data-science-with-ai-ml',
+    route: '/courses/data-science-with-ai-ml',
     title: 'Data Science with AI & Machine Learning',
     category: 'Data & AI',
     icon: BrainCircuit,
@@ -28,6 +30,8 @@ export const courses = [
   },
   {
     id: 'da',
+    slug: 'data-analytics-with-ai',
+    route: '/courses/data-analytics-with-ai',
     title: 'Data Analytics with AI',
     category: 'Data & AI',
     icon: BarChart3,
@@ -47,6 +51,8 @@ export const courses = [
   },
   {
     id: 'ba',
+    slug: 'business-analyst-with-ai',
+    route: '/courses/business-analyst-with-ai',
     title: 'Business Analyst with AI',
     category: 'Data & AI',
     icon: Briefcase,
@@ -65,6 +71,8 @@ export const courses = [
   },
   {
     id: 'cy',
+    slug: 'cybersecurity-with-ai',
+    route: '/courses/cybersecurity-with-ai',
     title: 'Cybersecurity with AI',
     category: 'Cybersecurity',
     icon: ShieldCheck,
@@ -84,6 +92,8 @@ export const courses = [
   },
   {
     id: 'es',
+    slug: 'embedded-systems-with-ai',
+    route: '/courses/embedded-systems-with-ai',
     title: 'Embedded Systems with AI',
     category: 'Embedded Systems',
     icon: Cpu,
@@ -102,6 +112,8 @@ export const courses = [
   },
   {
     id: 'fs',
+    slug: 'full-stack-development-with-ai',
+    route: '/courses/full-stack-development-with-ai',
     title: 'Full Stack Development with AI',
     category: 'Full Stack',
     icon: Code2,
@@ -122,6 +134,8 @@ export const courses = [
   },
   {
     id: 'sp',
+    slug: 'soft-skills-placement-preparation',
+    route: '/courses/soft-skills-placement-preparation',
     title: 'Soft Skills & Placement Preparation',
     category: 'Career Prep',
     icon: MessagesSquare,

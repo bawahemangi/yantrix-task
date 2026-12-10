@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { navItems } from '../data/navigation';
 import { courses } from '../data/courses';
@@ -113,10 +114,10 @@ export default function Navbar() {
               {results.length ? (
                 results.map((c) => (
                   <li key={c.id}>
-                    <a href={c.url} target="_blank" rel="noreferrer noopener" onClick={() => setQ('')}>
+                    <Link to={c.route} onClick={() => setQ('')}>
                       {c.title}
                       <small>{c.category}</small>
-                    </a>
+                    </Link>
                   </li>
                 ))
               ) : (
@@ -154,14 +155,22 @@ export default function Navbar() {
                   <ul>
                     {n.menu.items.map((i) => (
                       <li key={i.title}>
-                        <a
-                          href={i.href}
-                          onClick={close}
-                          {...(i.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-                        >
-                          <span>{i.title}</span>
-                          {i.badge && <Badge variant="trending">{i.badge}</Badge>}
-                        </a>
+                        {i.external ? (
+                          <a href={i.href} onClick={close} target="_blank" rel="noreferrer noopener">
+                            <span>{i.title}</span>
+                            {i.badge && <Badge variant="trending">{i.badge}</Badge>}
+                          </a>
+                        ) : i.href.startsWith('/') ? (
+                          <Link to={i.href} onClick={close}>
+                            <span>{i.title}</span>
+                            {i.badge && <Badge variant="trending">{i.badge}</Badge>}
+                          </Link>
+                        ) : (
+                          <a href={i.href} onClick={close}>
+                            <span>{i.title}</span>
+                            {i.badge && <Badge variant="trending">{i.badge}</Badge>}
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>

@@ -1,6 +1,7 @@
 import { whyYantrixItems } from '../data/sections';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
+import { GlossTile } from './graphics/Graphics';
 
 export default function WhyYantrix() {
   return (
@@ -14,18 +15,15 @@ export default function WhyYantrix() {
         />
 
         <div className="why-grid">
-          {whyYantrixItems.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.id} delay={idx * 40}>
-                <article className="why-card">
-                  <span className="why-card__icon"><Icon size={22} aria-hidden="true" /></span>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </article>
-              </Reveal>
-            );
-          })}
+          {whyYantrixItems.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 40}>
+              <article className="why-card">
+                <GlossTile icon={item.icon} size="sm" tilt={false} className="why-card__gloss" />
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

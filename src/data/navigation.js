@@ -28,8 +28,8 @@ export const navItems = [
         title: c.title,
         desc: `${c.duration} · Online & classroom`,
         icon: c.icon,
-        href: c.url,
-        external: true,
+        href: c.route,
+        external: false,
         badge: c.badge,
       })),
       footer: {
