@@ -2,22 +2,24 @@ import { useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import FormField from './ui/FormField';
 import { siteConfig } from '../data/siteConfig';
+import { courses } from '../data/courses';
 
-const initialState = {
+const buildInitialState = (courseTitle) => ({
   name: '',
   email: '',
   mobile: '',
+  course: courseTitle || courses[0]?.title || '',
   qualification: '',
   profile: '',
   gradYear: '',
   mode: 'Online',
   centre: 'Koregaon Park, Pune',
   consent: true,
-};
+});
 
 // Demo form only: validates on the client and transitions to a confirmation state without backend submission.
 export default function CourseEnquiryForm({ courseTitle, submitLabel = 'Apply now', onSuccess }) {
-  const [form, setForm] = useState(initialState);
+  const [form, setForm] = useState(() => buildInitialState(courseTitle));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | loading | success
 
@@ -68,7 +70,7 @@ export default function CourseEnquiryForm({ courseTitle, submitLabel = 'Apply no
         <button
           type="button"
           className="btn btn--ghost btn--sm"
-          onClick={() => { setForm(initialState); setStatus('idle'); }}
+          onClick={() => { setForm(buildInitialState(courseTitle)); setStatus('idle'); }}
         >
           Submit another enquiry
         </button>
@@ -78,6 +80,14 @@ export default function CourseEnquiryForm({ courseTitle, submitLabel = 'Apply no
 
   return (
     <form className="cform" onSubmit={handleSubmit} noValidate>
+      <FormField
+        id="ce-course"
+        label="Course interested in"
+        type="select"
+        value={form.course}
+        onChange={setField('course')}
+        options={courses.map((c) => c.title)}
+      />
       <FormField
         id="ce-name"
         label="Full Name"

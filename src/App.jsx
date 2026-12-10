@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import CoursePage from './pages/CoursePage';
 import NotFoundPage from './pages/NotFoundPage';
+import PopupManager from './components/PopupManager';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
+      <PopupManager />
       <AnimatedRoutes />
     </BrowserRouter>
   );

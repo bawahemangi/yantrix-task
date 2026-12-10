@@ -112,16 +112,16 @@ export default function Hero({ onBookDemo }) {
 
           <ul className="hero-path__stats" aria-label="Verified institute facts">
             <li>
-              <strong><CountUp from={0} to={7} duration={900} active /></strong>
+              <strong><CountUp from={0} to={courses.length} duration={900} active /></strong>
               <span>career programs</span>
             </li>
             <li>
-              <strong><CountUp from={0} to={2} duration={900} active /></strong>
+              <strong><CountUp from={0} to={siteConfig.centres.length} duration={900} active /></strong>
               <span>centres &middot; Pune &amp; Delhi</span>
             </li>
             <li>
               <span>Founded</span>
-              <strong><CountUp from={1990} to={2024} duration={1100} active /></strong>
+              <strong><CountUp from={siteConfig.founded - 30} to={siteConfig.founded} duration={1100} active /></strong>
             </li>
           </ul>
         </div>
