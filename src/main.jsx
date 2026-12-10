@@ -6,6 +6,7 @@ import './styles/global.css';
 import './styles/course.css';
 import './styles/responsive.css';
 import './styles/smoothness-experts.css';
+import './styles/home-redesign.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

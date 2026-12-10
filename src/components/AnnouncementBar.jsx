@@ -1,39 +1,49 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Layers, Users, Briefcase } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 import { courses } from '../data/courses';
 
+const STORAGE_KEY = 'yantrix_promo_dismissed';
 const fullStack = courses.find((c) => c.id === 'fs');
-const feats = [
-  { icon: Layers, label: 'Live projects' },
-  { icon: Users, label: 'Mentor-led sessions' },
-  { icon: Briefcase, label: 'Placement assistance' },
-];
+
+function readDismissed() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export default function AnnouncementBar() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => !readDismissed());
   if (!open) return null;
 
+  const dismiss = () => {
+    setOpen(false);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  };
+
   return (
-    <section className="promo" aria-label="Featured program">
-      <div className="container promo__in">
-        <div className="promo__gem" aria-hidden="true"><i /><i /></div>
-        <div className="promo__main">
-          <h2>Become a Full Stack Developer with AI. <span className="hl-blue">Learn. Build. Deploy.</span></h2>
-          <ul className="promo__feats">
-            {feats.map(({ icon: Icon, label }) => (
-              <li key={label}><Icon size={18} aria-hidden="true" />{label}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="promo__side">
-          <span>Admissions open</span>
-          <Link className="btn btn--primary btn--lg" to={fullStack.route}>Explore program</Link>
-        </div>
-        <button type="button" className="promo__close" onClick={() => setOpen(false)} aria-label="Dismiss banner">
-          <X size={20} aria-hidden="true" />
+    <div className="promo-slim" role="region" aria-label="Admissions announcement">
+      <div className="container promo-slim__in">
+        <p className="promo-slim__text">
+          <Sparkles size={15} aria-hidden="true" />
+          <span>New online &amp; classroom batches open — free demo class with every enquiry.</span>
+          <Link to={fullStack.route} className="promo-slim__link">Explore programs &rarr;</Link>
+        </p>
+        <button
+          type="button"
+          className="promo-slim__close"
+          onClick={dismiss}
+          aria-label="Dismiss announcement"
+        >
+          <X size={16} aria-hidden="true" />
         </button>
       </div>
-    </section>
+    </div>
   );
 }
