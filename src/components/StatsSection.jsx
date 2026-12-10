@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, Briefcase, CalendarDays, Layers, Users } from 'lucide-react';
-import { statsMotionConfig, yantrixNumbers } from '../../data/stats';
-import CountUp from './CountUp';
+import { statsMotionConfig, yantrixNumbers } from '../data/stats';
+import CountUp from './ui/CountUp';
 
 const iconMap = {
   CalendarDays,
