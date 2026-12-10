@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BarChart3, Code2, Cpu, ShieldCheck } from 'lucide-react';
 import { mentors, mentorsFor } from '../data/mentors';
 import MentorCard from './MentorCard';
 import MentorModal from './MentorModal';
@@ -161,17 +160,7 @@ export default function Mentors({ courseId = null, compact = false }) {
       id="mentors"
       aria-labelledby="mentors-h"
     >
-      <div className="experts-bg" aria-hidden="true">
-        <div className="experts-bg__dots" />
-        <div className="experts-bg__orb experts-bg__orb--1" />
-        <div className="experts-bg__orb experts-bg__orb--2" />
-        <div className="experts-bg__orb experts-bg__orb--3" />
-        <div className="experts-bg__fade" />
-        <Code2 className="experts-float experts-float--1" size={44} />
-        <ShieldCheck className="experts-float experts-float--2" size={40} />
-        <BarChart3 className="experts-float experts-float--3" size={42} />
-        <Cpu className="experts-float experts-float--4" size={38} />
-      </div>
+      <div className="experts-bg experts-bg--brand" aria-hidden="true" />
 
       <div className="container experts-sec__in">
         <header className="experts-head">

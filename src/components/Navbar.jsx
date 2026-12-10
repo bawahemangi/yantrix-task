@@ -63,7 +63,7 @@ export default function Navbar() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 16);
+        setScrolled(window.scrollY > 24);
         ticking = false;
       });
     };
@@ -112,11 +112,13 @@ export default function Navbar() {
     }
   };
 
+  const isHeroTop = pathname === '/' && !scrolled;
+
   return (
     <>
-      <header className={`nav ${scrolled ? 'is-scrolled' : ''}`} id="top" ref={ref}>
+      <header className={`nav ${isHeroTop ? 'nav--hero' : ''} ${scrolled ? 'is-scrolled' : ''}`} id="top" ref={ref}>
         <div className="container nav__in">
-          <Logo />
+          <Logo variant={isHeroTop ? 'dark' : 'light'} />
           <nav aria-label="Primary" className="nav__links">
             <ul className="nav__list">
               {navItems.map((n, idx) => {

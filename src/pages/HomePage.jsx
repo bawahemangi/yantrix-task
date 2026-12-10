@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import AnnouncementBar from '../components/AnnouncementBar';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import QuickPickCards from '../components/QuickPickCards';
 import StatsSection from '../components/StatsSection';
 import PartnersStrip from '../components/PartnersStrip';
 import TrendingSkills from '../components/TrendingSkills';
@@ -14,7 +13,6 @@ import LearnByDoing from '../components/LearnByDoing';
 import Mentors from '../components/Mentors';
 import PlacementSupport from '../components/PlacementSupport';
 import SuccessStories from '../components/SuccessStories';
-import StatsBand from '../components/StatsBand';
 import AboutCentres from '../components/AboutCentres';
 import CorporateAndResources from '../components/CorporateAndResources';
 import FaqSection from '../components/FaqSection';
@@ -46,9 +44,8 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero onBookDemo={() => setDemoOpen(true)} />
-        <QuickPickCards />
-        <StatsSection />
         <Reveal><PartnersStrip /></Reveal>
+        <StatsSection />
         <WaveDivider to="tint" />
         <Reveal><TrendingSkills /></Reveal>
         <CourseFinder />
@@ -61,7 +58,6 @@ export default function HomePage() {
         <Reveal><PlacementSupport /></Reveal>
         <Mentors />
         <Reveal><SuccessStories /></Reveal>
-        <Reveal><StatsBand /></Reveal>
         <Reveal><AboutCentres /></Reveal>
         <Reveal><CorporateAndResources /></Reveal>
         <Reveal><FaqSection /></Reveal>
