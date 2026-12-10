@@ -128,3 +128,7 @@ Because `src/data/mentors.js` references `/mentors/<slug>.png`, Vite serves thes
 - `public/mentors/vaibhav-kodape.png` (Vaibhav Kodape)
 - `public/mentors/rishabh-rathore.png` (Rishabh Rathore)
 - `public/mentors/mansi-yadav.png` (Mansi Yadav)
+
+### Academic Collaboration & Placed Companies (`src/data/partners.js` & `src/data/placedCompanies.js`)
+- `src/data/partners.js`: Lists Yantrix's 3 verified MoU partner institutions (`JSPM RSCOE Polytechnic`, `PDEA COE, Hadapsar`, `JSPM's JIMS`). Optional partner logos can be placed in `src/assets/partners/<slug>.png` and imported into `partners.js`; until supplied, clean typographic wordmarks are shown.
+- `src/data/placedCompanies.js`: Currently exports `[]` because `yantrixtechnology.com` does not publish an explicit public list of placed-student companies or employer logos. When verified companies are added (with optional approved logos in `src/assets/placed/<slug>.png`), `<PlacedMarquee />` (`<LogoMarquee />`) automatically renders 1, 2, or 3 alternating marquee rows.

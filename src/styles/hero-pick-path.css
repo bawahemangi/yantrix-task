@@ -633,3 +633,288 @@
   display: grid;
   gap: 10px;
 }
+
+/* ============================================================================
+   SECTION 1: ACADEMIC COLLABORATION CARD
+   ============================================================================ */
+.collab-sec {
+  position: relative;
+  padding: 44px 0 64px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+}
+
+.collab-card {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 42px 36px 40px;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid #e1ebfc;
+  box-shadow: 0 20px 52px rgba(15, 30, 80, 0.08);
+  text-align: center;
+  overflow: hidden;
+}
+
+.collab-card__hairline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8, #2563eb, #1d4ed8);
+  background-size: 200% 100%;
+  animation: hairlineShift 8s linear infinite;
+}
+@keyframes hairlineShift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.collab-card__glow {
+  position: absolute;
+  width: 460px;
+  height: 180px;
+  left: 50%;
+  top: -60px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(37, 99, 235, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.collab-card__eyebrow {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font: 700 12px var(--font-head);
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.collab-plate {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e3ecfc;
+  box-shadow: 0 12px 32px rgba(15, 30, 80, 0.08);
+}
+
+.collab-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-left: 1px solid var(--line);
+  transition: transform 220ms var(--ease);
+}
+.collab-tile:first-child {
+  border-left: 0;
+}
+.collab-tile:hover {
+  transform: translateY(-3px);
+}
+.collab-tile__wordmark {
+  font: 700 14px/1.3 var(--font-head);
+  color: var(--ink);
+  max-width: 18ch;
+}
+.collab-tile--brand img {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.collab-card__divider {
+  height: 1px;
+  background: var(--line);
+  margin: 30px auto 26px;
+  max-width: 820px;
+}
+
+.collab-card__title {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  color: var(--primary-700);
+  margin-bottom: 14px;
+}
+
+.collab-card__copy {
+  max-width: 58ch;
+  margin: 0 auto 26px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.collab-card__copy strong {
+  color: var(--ink);
+}
+
+.collab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font: 600 15px var(--font-head);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+  transition: background-color 200ms var(--ease), transform 200ms var(--ease);
+}
+.collab-btn:hover {
+  background: var(--primary-700);
+  transform: translateY(-2px);
+}
+.collab-btn__arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================================
+   SECTION 2: "WHERE OUR LEARNERS ARE PLACED" LOGO MARQUEE
+   ============================================================================ */
+.placed-sec {
+  padding: 68px 0;
+  background: #f4f7fc;
+  overflow: hidden;
+}
+.placed-sec__head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.placed-sec__head h2 {
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.placed-sec__head p {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.lmarquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.lmarquee__rows {
+  display: grid;
+  gap: 16px;
+}
+.lmarquee__row {
+  overflow: hidden;
+}
+.lmarquee__track {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+  will-change: transform;
+  animation: marqueeScroll var(--duration, 52s) linear infinite;
+  animation-play-state: paused;
+}
+.lmarquee.is-running .lmarquee__track {
+  animation-play-state: running;
+}
+.lmarquee__track.is-reverse {
+  animation-direction: reverse;
+}
+.lmarquee:hover .lmarquee__track,
+.lmarquee:focus-within .lmarquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.lmarquee__tile {
+  width: 190px;
+  height: 64px;
+  flex: none;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(15, 30, 80, 0.05);
+  display: grid;
+  place-items: center;
+  padding: 10px 14px;
+}
+.lmarquee__tile img {
+  max-width: 100%;
+  max-height: 36px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.85;
+  transition: filter 200ms ease, opacity 200ms ease;
+}
+.lmarquee__tile:hover img {
+  filter: none;
+  opacity: 1;
+}
+.lmarquee__tile span {
+  font: 700 13.5px var(--font-head);
+  color: var(--ink);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .collab-card {
+    padding: 30px 18px;
+    border-radius: 22px;
+  }
+  .collab-plate {
+    flex-direction: column;
+    width: 100%;
+    padding: 12px 16px;
+  }
+  .collab-tile {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 12px 8px;
+  }
+  .collab-tile:first-child {
+    border-top: 0;
+  }
+  .lmarquee__row--third {
+    display: none;
+  }
+  .lmarquee__tile {
+    width: 150px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collab-card__hairline,
+  .lmarquee__track {
+    animation: none !important;
+  }
+  .lmarquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .lmarquee__track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lmarquee__tile[aria-hidden='true'] {
+    display: none;
+  }
+}

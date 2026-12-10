@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import AnnouncementBar from '../components/AnnouncementBar';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
+import AcademicCollaboration from '../components/AcademicCollaboration';
+import PlacedMarquee from '../components/PlacedMarquee';
 import StatsSection from '../components/StatsSection';
-import PartnersStrip from '../components/PartnersStrip';
 import TrendingSkills from '../components/TrendingSkills';
 import CourseFinder from '../components/CourseFinder';
 import FeaturedPrograms from '../components/FeaturedPrograms';
@@ -44,13 +45,14 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero onBookDemo={() => setDemoOpen(true)} />
-        <Reveal><PartnersStrip /></Reveal>
-        <StatsSection />
+        <AcademicCollaboration />
+        <PlacedMarquee />
         <WaveDivider to="tint" />
         <Reveal><TrendingSkills /></Reveal>
         <CourseFinder />
         <Reveal><FeaturedPrograms /></Reveal>
         <WaveDivider to="white" />
+        <StatsSection />
         <Reveal><WhyYantrix /></Reveal>
         <WaveDivider to="soft" />
         <Reveal><LearningMethodology /></Reveal>
