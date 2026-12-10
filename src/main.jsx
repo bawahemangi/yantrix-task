@@ -5,6 +5,7 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/course.css';
 import './styles/responsive.css';
+import './styles/smoothness-experts.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

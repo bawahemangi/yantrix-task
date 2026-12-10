@@ -19,6 +19,7 @@ import FaqSection from '../components/FaqSection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import FloatingActions from '../components/FloatingActions';
+import Reveal from '../components/ui/Reveal';
 
 export default function HomePage() {
   useEffect(() => {
@@ -38,21 +39,21 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <PartnersStrip />
-        <TrendingSkills />
+        <Reveal><PartnersStrip /></Reveal>
+        <Reveal><TrendingSkills /></Reveal>
         <CourseFinder />
-        <FeaturedPrograms />
-        <WhyYantrix />
-        <LearningMethodology />
-        <LearnByDoing />
-        <PlacementSupport />
+        <Reveal><FeaturedPrograms /></Reveal>
+        <Reveal><WhyYantrix /></Reveal>
+        <Reveal><LearningMethodology /></Reveal>
+        <Reveal><LearnByDoing /></Reveal>
+        <Reveal><PlacementSupport /></Reveal>
         <Mentors />
-        <SuccessStories />
-        <StatsBand />
-        <AboutCentres />
-        <CorporateAndResources />
-        <FaqSection />
-        <ContactSection />
+        <Reveal><SuccessStories /></Reveal>
+        <Reveal><StatsBand /></Reveal>
+        <Reveal><AboutCentres /></Reveal>
+        <Reveal><CorporateAndResources /></Reveal>
+        <Reveal><FaqSection /></Reveal>
+        <Reveal><ContactSection /></Reveal>
       </main>
       <Footer />
       <FloatingActions />

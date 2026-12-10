@@ -1,10 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Building2, Code2, Sparkles, X } from 'lucide-react';
 import { getInitials } from '../data/mentors';
 
 export default function MentorModal({ mentor, onClose, returnFocusRef }) {
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [mentor?.slug]);
 
   useEffect(() => {
     if (!mentor) return;
@@ -12,7 +17,6 @@ export default function MentorModal({ mentor, onClose, returnFocusRef }) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Move focus into the dialog
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (e) => {
@@ -51,6 +55,8 @@ export default function MentorModal({ mentor, onClose, returnFocusRef }) {
   if (!mentor) return null;
 
   const initials = getInitials(mentor.name);
+  const expMatch = mentor.years?.match(/[\d.]+\+?/);
+  const expShort = expMatch ? expMatch[0] : mentor.years;
 
   return (
     <div
@@ -83,13 +89,14 @@ export default function MentorModal({ mentor, onClose, returnFocusRef }) {
         <div className="mmodal__grid">
           <div className="mmodal__left">
             <div className="mmodal__photo-box">
-              {mentor.photo ? (
+              {mentor.photo && !imgError ? (
                 <img
                   src={mentor.photo}
                   alt={mentor.name}
                   width="240"
                   height="260"
                   loading="lazy"
+                  onError={() => setImgError(true)}
                 />
               ) : (
                 <div className="mmodal__avatar" aria-hidden="true">
@@ -98,7 +105,7 @@ export default function MentorModal({ mentor, onClose, returnFocusRef }) {
               )}
             </div>
             <div className="mmodal__exp-box">
-              <strong>{mentor.years}</strong>
+              <strong>{expShort}</strong>
               <span>years experience</span>
             </div>
           </div>
@@ -109,6 +116,10 @@ export default function MentorModal({ mentor, onClose, returnFocusRef }) {
             </span>
 
             {mentor.blurb && <p className="mmodal__blurb">{mentor.blurb}</p>}
+
+            {mentor.org && mentor.org.length > 0 && !mentor.blurb && (
+              <p className="mmodal__blurb">{mentor.org.join(' · ')}</p>
+            )}
 
             {mentor.skills?.length > 0 && (
               <div className="mmodal__block">

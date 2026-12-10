@@ -11,9 +11,25 @@ import Badge from './ui/Badge';
 export default function Navbar() {
   const [open, setOpen] = useState(null);
   const [drawer, setDrawer] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [q, setQ] = useState('');
   const ref = useRef(null);
   const navBtnRefs = useRef([]);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 16);
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const away = (e) => {
@@ -61,7 +77,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="nav" id="top" ref={ref}>
+    <header className={`nav ${scrolled ? 'is-scrolled' : ''}`} id="top" ref={ref}>
       <div className="container nav__in">
         <Logo />
         <nav aria-label="Primary" className="nav__links">

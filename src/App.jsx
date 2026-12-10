@@ -21,15 +21,25 @@ function ScrollManager() {
   return null;
 }
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
+
   return (
-    <BrowserRouter>
-      <ScrollManager />
-      <Routes>
+    <div key={location.pathname} className="page-transition">
+      <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/courses/:slug" element={<CoursePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollManager />
+      <AnimatedRoutes />
     </BrowserRouter>
   );
 }

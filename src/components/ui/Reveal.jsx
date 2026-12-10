@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Scroll-reveal wrapper using IntersectionObserver. Respects prefers-reduced-motion.
+ * Reusable scroll-reveal wrapper using IntersectionObserver.
+ * Animates once (opacity + translateY) and respects prefers-reduced-motion.
  */
 export default function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
@@ -24,7 +25,7 @@ export default function Reveal({ children, className = '', delay = 0 }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);

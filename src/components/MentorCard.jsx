@@ -1,51 +1,56 @@
-import { Building2, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
 import { getInitials } from '../data/mentors';
 
-export default function MentorCard({ mentor, onOpen }) {
+export default function MentorCard({ mentor, delay = 0, onOpen }) {
+  const [imgError, setImgError] = useState(false);
   const initials = getInitials(mentor.name);
 
   return (
-    <article className="mcard">
-      <div className="mcard__top">
-        <span className="mcard__spec">{mentor.spec}</span>
-        <span className="mcard__yrs">{mentor.years} YRS</span>
-      </div>
+    <article
+      className="expert-card"
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
+      <button
+        type="button"
+        className="expert-card__btn"
+        onClick={(e) => onOpen?.(mentor, e.currentTarget)}
+        aria-label={`View full profile for ${mentor.name}`}
+      >
+        <div className="expert-card__media">
+          {mentor.photo && !imgError ? (
+            <img
+              src={mentor.photo}
+              alt={mentor.name}
+              width="260"
+              height="286"
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <div className="expert-card__placeholder" aria-hidden="true">
+              <span>{initials}</span>
+            </div>
+          )}
+        </div>
 
-      <div className="mcard__media">
-        {mentor.photo ? (
-          <img
-            src={mentor.photo}
-            alt={mentor.name}
-            width="240"
-            height="240"
-            loading="lazy"
-          />
-        ) : (
-          <div className="mcard__avatar" aria-hidden="true">
-            <span>{initials}</span>
-          </div>
-        )}
-      </div>
+        <div className="expert-card__info">
+          <h3 className="expert-card__name">{mentor.name}</h3>
 
-      <div className="mcard__body">
-        <h3 className="mcard__name">{mentor.name}</h3>
-        <p className="mcard__role">
-          <Building2 size={14} aria-hidden="true" />
-          <span>{mentor.role}</span>
-        </p>
-        <span className="mcard__exp">{mentor.years} YEARS OF EXPERIENCE</span>
-        {mentor.blurb && <p className="mcard__blurb">{mentor.blurb}</p>}
+          {mentor.org && mentor.org.length > 0 && (
+            <p className="expert-card__org">
+              {mentor.org.map((line, i) => (
+                <span key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
+            </p>
+          )}
 
-        <button
-          type="button"
-          className="mcard__link"
-          onClick={(e) => onOpen(mentor, e.currentTarget)}
-          aria-label={`View full profile for ${mentor.name}`}
-        >
-          <span>View full profile</span>
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </button>
-      </div>
+          <p className="expert-card__years">{mentor.years}</p>
+          <p className="expert-card__role">{mentor.role}</p>
+        </div>
+      </button>
     </article>
   );
 }

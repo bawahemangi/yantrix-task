@@ -39,3 +39,13 @@
   --space-8: 64px;
   --space-10: 80px;
 }
+
+/* Motion & Experts Section Tokens */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 280ms;
+  --dur-reveal: 600ms;
+  --expert-blue: #0b4596;
+  --expert-lime: #e6ff2e;
+}

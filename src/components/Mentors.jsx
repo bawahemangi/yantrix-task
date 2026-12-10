@@ -1,65 +1,73 @@
-import { useMemo, useRef, useState } from 'react';
-import { mentors, mentorsFor, specialisations } from '../data/mentors';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { mentors, mentorsFor } from '../data/mentors';
 import MentorCard from './MentorCard';
 import MentorModal from './MentorModal';
 
+function chunkRows(items, size = 4) {
+  const rows = [];
+  for (let i = 0; i < items.length; i += size) {
+    rows.push(items.slice(i, i + size));
+  }
+  return rows;
+}
+
+function ExpertRow({ row, onOpen }) {
+  const rowRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setVisible(true);
+      return;
+    }
+
+    const el = rowRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={rowRef} className={`experts-row ${visible ? 'is-visible' : ''}`}>
+      {row.map((mentor, idx) => (
+        <MentorCard key={mentor.slug} mentor={mentor} delay={idx * 85} onOpen={onOpen} />
+      ))}
+    </div>
+  );
+}
+
 export default function Mentors({ courseId = null, compact = false }) {
-  const [activeSpec, setActiveSpec] = useState('All mentors');
   const [selectedMentor, setSelectedMentor] = useState(null);
   const returnFocusRef = useRef(null);
-  const tabListRef = useRef(null);
 
-  const visibleMentors = useMemo(() => {
-    if (courseId) return mentorsFor(courseId);
-    const named = mentors.filter((m) => Boolean(m.name && m.name.trim()));
-    if (activeSpec === 'All mentors') return named;
-    return named.filter((m) => m.spec === activeSpec);
-  }, [courseId, activeSpec]);
-
-  const stats = useMemo(() => {
-    const named = mentors.filter((m) => Boolean(m.name && m.name.trim()));
-    const totalYears = named.reduce((sum, m) => sum + (parseFloat(m.years) || 0), 0);
-    const distinctSpecs = new Set(named.map((m) => m.spec)).size;
-    return {
-      count: named.length,
-      years: Math.floor(totalYears),
-      specs: distinctSpecs,
-    };
-  }, []);
+  const list = useMemo(() => (courseId ? mentorsFor(courseId) : mentors), [courseId]);
+  const rows = useMemo(() => chunkRows(list, 4), [list]);
 
   const handleOpen = (mentor, triggerEl) => {
     returnFocusRef.current = triggerEl;
     setSelectedMentor(mentor);
   };
 
-  const handleTabKeyDown = (e) => {
-    const idx = specialisations.indexOf(activeSpec);
-    if (idx === -1) return;
-    let next = idx;
-    if (e.key === 'ArrowRight') next = (idx + 1) % specialisations.length;
-    else if (e.key === 'ArrowLeft') next = (idx - 1 + specialisations.length) % specialisations.length;
-    else return;
-
-    e.preventDefault();
-    setActiveSpec(specialisations[next]);
-    const btns = tabListRef.current?.querySelectorAll('[role="tab"]');
-    btns?.[next]?.focus();
-  };
-
   if (compact) {
     return (
-      <div className="mentors-compact">
-        {visibleMentors.length > 0 ? (
-          <div className="mentors-grid mentors-grid--compact">
-            {visibleMentors.map((m) => (
-              <MentorCard key={m.slug} mentor={m} onOpen={handleOpen} />
-            ))}
-          </div>
-        ) : (
-          <div className="mentors-fallback">
-            <p>Sessions are led by Yantrix Technology working industry mentors with small batch sizes (~15 learners).</p>
-          </div>
-        )}
+      <div className="experts-compact">
+        <div className="experts-row is-visible">
+          {list.map((m, idx) => (
+            <MentorCard key={m.slug} mentor={m} delay={idx * 70} onOpen={handleOpen} />
+          ))}
+        </div>
         <MentorModal
           mentor={selectedMentor}
           onClose={() => setSelectedMentor(null)}
@@ -70,53 +78,12 @@ export default function Mentors({ courseId = null, compact = false }) {
   }
 
   return (
-    <section className="mentors-sec" id="mentors" aria-labelledby="mentors-h">
-      <div className="mentors-sec__glow" aria-hidden="true" />
-      <div className="container mentors-sec__in">
-        <div className="mentors-sec__head">
-          <span className="mentors-pill">
-            <i aria-hidden="true" /> OUR TRAINERS
-          </span>
-          <h2 id="mentors-h">Learn from people who do this work every day</h2>
-          <p className="mentors-sec__sub">
-            Our trainers are working professionals. They teach what the industry actually uses, from real projects they have shipped.
-          </p>
-
-          <ul className="mentors-stats" aria-label="Trainer highlights">
-            <li><i aria-hidden="true" /> {stats.count} mentors</li>
-            <li><i aria-hidden="true" /> {stats.years}+ years of experience</li>
-            <li><i aria-hidden="true" /> {stats.specs} specialisations</li>
-          </ul>
-        </div>
-
-        <div
-          ref={tabListRef}
-          className="mentors-filters"
-          role="tablist"
-          aria-label="Filter mentors by specialisation"
-          onKeyDown={handleTabKeyDown}
-        >
-          {specialisations.map((spec) => {
-            const active = activeSpec === spec;
-            return (
-              <button
-                key={spec}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                tabIndex={active ? 0 : -1}
-                className={`mentors-chip ${active ? 'is-active' : ''}`}
-                onClick={() => setActiveSpec(spec)}
-              >
-                {spec}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mentors-grid" role="tabpanel" aria-label={`${activeSpec} trainers`}>
-          {visibleMentors.map((m) => (
-            <MentorCard key={m.slug} mentor={m} onOpen={handleOpen} />
+    <section className="experts-sec" id="mentors" aria-labelledby="mentors-h">
+      <div className="container">
+        <h2 id="mentors-h" className="experts-sec__title">Meet Our Expert</h2>
+        <div className="experts-rows">
+          {rows.map((row, rIdx) => (
+            <ExpertRow key={row[0]?.slug || rIdx} row={row} onOpen={handleOpen} />
           ))}
         </div>
       </div>

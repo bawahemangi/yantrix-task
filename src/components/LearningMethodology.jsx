@@ -4,27 +4,30 @@ import SectionHeading from './ui/SectionHeading';
 
 export default function LearningMethodology() {
   const sectionRef = useRef(null);
-  const [progress, setProgress] = useState(0);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      setProgress(100);
+      setInView(true);
       return;
     }
 
-    const onScroll = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const raw = ((vh * 0.72 - rect.top) / Math.max(rect.height * 0.75, 1)) * 100;
-      setProgress(Math.max(12, Math.min(100, raw)));
-    };
+    const el = sectionRef.current;
+    if (!el) return;
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -39,7 +42,7 @@ export default function LearningMethodology() {
 
         <div className="timeline">
           <div className="timeline__track" aria-hidden="true">
-            <span className="timeline__fill" style={{ width: `${progress}%` }} />
+            <span className={`timeline__fill ${inView ? 'is-filled' : ''}`} />
           </div>
 
           <ol className="timeline__grid">
