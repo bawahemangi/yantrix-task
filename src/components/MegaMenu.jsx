@@ -1,21 +1,27 @@
 import { Link } from 'react-router-dom';
-import Badge from './ui/Badge';
+import { ArrowRight } from 'lucide-react';
 
-export default function MegaMenu({ menu, onNavigate }) {
+export default function MegaMenu({ menu, isClosing = false, onNavigate, onRequestCallback }) {
   return (
-    <div className={`mega mega--${menu.layout}`} role="region" aria-label="Submenu">
+    <div
+      className={`mega mega--${menu.layout} ${isClosing ? 'is-closing' : ''}`}
+      role="region"
+      aria-label="Submenu"
+    >
       <ul className="mega__grid">
         {menu.items.map((i) => {
           const Icon = i.icon;
           const inner = (
             <>
-              <span className="mega__icon"><Icon size={20} aria-hidden="true" /></span>
+              <span className="mega__icon" aria-hidden="true">
+                <Icon size={21} />
+              </span>
               <span className="mega__text">
                 <span className="mega__title-row">
-                  <strong>{i.title}</strong>
-                  {i.badge && <Badge variant="trending">{i.badge}</Badge>}
+                  <strong className="mega__title">{i.title}</strong>
+                  {i.badge && <span className="mega__badge">{i.badge}</span>}
                 </span>
-                <small>{i.desc}</small>
+                <small className="mega__desc">{i.desc}</small>
               </span>
             </>
           );
@@ -23,7 +29,13 @@ export default function MegaMenu({ menu, onNavigate }) {
           return (
             <li key={i.title}>
               {i.external ? (
-                <a className="mega__item" href={i.href} onClick={onNavigate} target="_blank" rel="noreferrer noopener">
+                <a
+                  className="mega__item"
+                  href={i.href}
+                  onClick={onNavigate}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
                   {inner}
                 </a>
               ) : i.href.startsWith('/') ? (
@@ -39,20 +51,25 @@ export default function MegaMenu({ menu, onNavigate }) {
           );
         })}
       </ul>
+
       {menu.footer && (
         <div className="mega__foot">
-          <span>
+          <span className="mega__foot-left">
             {menu.footer.text}{' '}
-            <a href={menu.footer.href} onClick={onNavigate}>{menu.footer.link}</a>
+            <button
+              type="button"
+              className="mega__callback"
+              onClick={() => {
+                onNavigate();
+                onRequestCallback?.();
+              }}
+            >
+              {menu.footer.link}
+            </button>
           </span>
-          <a
-            className="btn btn--dark btn--sm"
-            href={menu.footer.cta.href}
-            onClick={onNavigate}
-            {...(menu.footer.cta.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-          >
-            {menu.footer.cta.label}
-          </a>
+          <Link className="btn btn--dark btn--sm mega__foot-cta" to="/#courses" onClick={onNavigate}>
+            Explore all programs <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       )}
     </div>

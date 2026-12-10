@@ -7,6 +7,7 @@ import './styles/course.css';
 import './styles/responsive.css';
 import './styles/smoothness-experts.css';
 import './styles/home-redesign.css';
+import './styles/mega-menu.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
