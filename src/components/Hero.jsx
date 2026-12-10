@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import mark from '../assets/logo-mark.png';
+import CountUp from './ui/CountUp';
 
 const headlineWords = [
   { text: 'Practical', hl: false },
@@ -31,34 +32,6 @@ const heroStats = [
   { target: 15, prefix: '~', suffix: '', label: 'Learners / Batch' },
   { target: 2, prefix: '', suffix: '', label: 'Centres · Pune & Delhi' },
 ];
-
-function HeroStatCount({ target, prefix = '', suffix = '' }) {
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVal(target);
-      return;
-    }
-    const start = performance.now();
-    const duration = 750;
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(eased * target));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [target]);
-
-  return (
-    <strong>
-      {prefix}
-      {val}
-      {suffix}
-    </strong>
-  );
-}
 
 export default function Hero({ onBookDemo }) {
   const [imgErr, setImgErr] = useState(false);
@@ -106,7 +79,10 @@ export default function Hero({ onBookDemo }) {
           <ul className="hero-v2__stats" aria-label="Key institute facts">
             {heroStats.map((s) => (
               <li key={s.label} className="hstat-chip">
-                <HeroStatCount target={s.target} prefix={s.prefix} suffix={s.suffix} />
+                <strong>
+                  {s.prefix}
+                  <CountUp from={0} to={s.target} duration={900} suffix={s.suffix} active />
+                </strong>
                 <span>{s.label}</span>
               </li>
             ))}

@@ -3,6 +3,7 @@ import AnnouncementBar from '../components/AnnouncementBar';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import QuickPickCards from '../components/QuickPickCards';
+import StatsSection from '../components/StatsSection';
 import PartnersStrip from '../components/PartnersStrip';
 import TrendingSkills from '../components/TrendingSkills';
 import CourseFinder from '../components/CourseFinder';
@@ -46,6 +47,7 @@ export default function HomePage() {
       <main id="main-content">
         <Hero onBookDemo={() => setDemoOpen(true)} />
         <QuickPickCards />
+        <StatsSection />
         <Reveal><PartnersStrip /></Reveal>
         <WaveDivider to="tint" />
         <Reveal><TrendingSkills /></Reveal>
