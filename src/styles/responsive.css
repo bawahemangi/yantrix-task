@@ -71,3 +71,16 @@
     border-top: 1px solid var(--line-dark);
   }
 }
+
+@media (max-width: 1120px) {
+  .mentors-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .mentors-sec { padding: 56px 0; }
+  .mentors-filters { justify-content: flex-start; }
+  .mentors-grid { grid-template-columns: 1fr; }
+  .mmodal { padding: 22px 18px; }
+  .mmodal__grid { grid-template-columns: 1fr; }
+  .mmodal__left { max-width: 220px; }
+}

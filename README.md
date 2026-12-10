@@ -98,3 +98,10 @@ npm run preview
   - `transitionStories` & `testimonials`: Real learner names, before/after roles, and quotes.
 - `src/data/siteConfig.js`: Delhi centre exact suite/floor number and operating hours.
 - `src/components/Footer.jsx`: Official social media profile URLs.
+
+### Mentors Data (`src/data/mentors.js`)
+- `mentors` holds trainer profiles from `yantrixtechnology.com` with `slug, name, role, spec, years, blurb, skills[], industry[], photo`.
+- **Dharmendra Mandal**: On the live Yantrix site, his role line displays a company name (`Fourecia Emission Control Technologies`); normalized to `"Full Stack Trainer"` as instructed.
+- **Hidden-name trainers**: Two trainers (`Cyber Security Trainer` 3+ yrs and `Data Science Trainer` 3+ yrs) had their names obscured in the reference screenshots and are left with `name: ''` so they are hidden from the UI until confirmed.
+- **Technical Skills & Industry Experience**: Populated for `Mohit Pathak`; left empty (`[]`) for other trainers until confirmed from the live profile popups (empty blocks are automatically hidden in `MentorModal`).
+- **Trainer Photos**: Initials avatars on a blue gradient are rendered until official photos are placed at `src/assets/mentors/<slug>.jpg`.

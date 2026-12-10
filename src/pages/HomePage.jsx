@@ -9,7 +9,7 @@ import FeaturedPrograms from '../components/FeaturedPrograms';
 import WhyYantrix from '../components/WhyYantrix';
 import LearningMethodology from '../components/LearningMethodology';
 import LearnByDoing from '../components/LearnByDoing';
-import TrainersSection from '../components/TrainersSection';
+import Mentors from '../components/Mentors';
 import PlacementSupport from '../components/PlacementSupport';
 import SuccessStories from '../components/SuccessStories';
 import StatsBand from '../components/StatsBand';
@@ -45,8 +45,8 @@ export default function HomePage() {
         <WhyYantrix />
         <LearningMethodology />
         <LearnByDoing />
-        <TrainersSection />
         <PlacementSupport />
+        <Mentors />
         <SuccessStories />
         <StatsBand />
         <AboutCentres />

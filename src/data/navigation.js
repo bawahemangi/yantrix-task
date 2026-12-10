@@ -81,6 +81,7 @@ export const navItems = [
       layout: 'one',
       items: [
         { title: 'About Yantrix', desc: 'Who we are and how we teach', icon: Info, href: '#about' },
+        { title: 'Our mentors', desc: 'Practitioners who teach every day', icon: Users, href: '#mentors' },
         { title: 'Webinars & resources', desc: 'Free sessions and recordings', icon: Video, href: `${s}/webinars`, external: true },
         { title: 'Careers', desc: 'Work with the Yantrix team', icon: Briefcase, href: `${s}/career`, external: true },
         { title: 'Our centres', desc: 'Koregaon Park, Pune and Laxmi Nagar, Delhi', icon: MapPin, href: '#centres' },

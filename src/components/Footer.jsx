@@ -53,7 +53,7 @@ export default function Footer() {
             <h3>Company &amp; Support</h3>
             <ul>
               <li><Link to="/#about">About Yantrix</Link></li>
-              <li><Link to="/#trainers">Trainers &amp; Mentors</Link></li>
+              <li><Link to="/#mentors">Our mentors</Link></li>
               <li><Link to="/#centres">Pune &amp; Delhi Centres</Link></li>
               <li><a href={`${siteConfig.site}/webinars`} target="_blank" rel="noreferrer noopener">Webinars</a></li>
               <li><a href={`${siteConfig.site}/career`} target="_blank" rel="noreferrer noopener">Careers</a></li>

@@ -27,6 +27,7 @@ import Carousel from '../components/ui/Carousel';
 import Modal from '../components/ui/Modal';
 import Reveal from '../components/ui/Reveal';
 import CourseEnquiryForm from '../components/CourseEnquiryForm';
+import Mentors from '../components/Mentors';
 import CourseHeroVisual from '../components/graphics/CourseHeroVisual';
 import ProjectIllustration from '../components/graphics/ProjectIllustration';
 import { Eyebrow, GlassCard, GlossTile, GridBackground, MeshBackground } from '../components/graphics/Graphics';
@@ -364,17 +365,7 @@ export default function CoursePage() {
                 <h2>{course.mentors.title}</h2>
                 <p>{course.mentors.subtitle}</p>
               </div>
-              <div className="cp-mentors-grid">
-                {course.mentors.cards.map((m) => (
-                  <GlassCard key={m.name} dark className="cp-mentor-card">
-                    <div className="avatar" aria-hidden="true">{m.initials}</div>
-                    <div>
-                      <h3>{m.name}</h3>
-                      <p>{m.role}</p>
-                    </div>
-                  </GlassCard>
-                ))}
-              </div>
+              <Mentors courseId={course.slug} compact />
             </div>
           </div>
         </section>
