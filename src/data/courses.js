@@ -1,0 +1,14 @@
+import { ShieldCheck, Cpu, MessagesSquare, BrainCircuit, BarChart3, Briefcase, Code2 } from 'lucide-react';
+
+const base = 'https://www.yantrixtechnology.com/courses';
+export const categories = ['All', 'Data & AI', 'Cybersecurity', 'Embedded Systems', 'Full Stack', 'Career Prep'];
+
+export const courses = [
+  { id: 'ds', title: 'Data Science with AI & Machine Learning', category: 'Data & AI', icon: BrainCircuit, duration: '6–8 months', level: 'Beginner to advanced', modules: '8 modules, 40 sessions', blurb: 'Go from Python basics to machine learning models you can deploy.', tools: ['Python', 'Jupyter', 'pandas & NumPy'], url: `${base}/data-science-with-ai-ml` },
+  { id: 'da', title: 'Data Analytics with AI', category: 'Data & AI', icon: BarChart3, duration: '8–10 months', level: 'Beginner to intermediate', modules: '8 modules, 40 sessions', blurb: 'Move from Excel to SQL and Power BI, ending with real dashboards.', tools: ['Excel', 'SQL', 'Power BI'], url: `${base}/data-analytics-with-ai` },
+  { id: 'ba', title: 'Business Analyst with AI', category: 'Data & AI', icon: Briefcase, duration: '8–10 months', level: 'Beginner to intermediate', modules: '9 modules, 45 sessions', blurb: 'Turn stakeholder conversations into BRDs, prototypes and clear requirements.', tools: ['BRD / FRD', 'UML & BPMN', 'Figma basics'], url: `${base}/business-analyst-with-ai` },
+  { id: 'cy', title: 'Cybersecurity with AI', category: 'Cybersecurity', icon: ShieldCheck, duration: '10–12 months', level: 'Beginner to advanced', modules: '10 modules, 50 sessions', blurb: 'Learn networking, ethical hacking and AI-assisted security work in hands-on labs.', tools: ['Kali Linux', 'Wireshark', 'Nmap'], url: `${base}/cybersecurity-with-ai` },
+  { id: 'es', title: 'Embedded Systems with AI', category: 'Embedded Systems', icon: Cpu, duration: '8–10 months', level: 'Intermediate', modules: '9 modules, 45 sessions', blurb: 'Build circuits, firmware and IoT projects with AI running on the device.', tools: ['Arduino', 'ESP32', 'Embedded C'], url: `${base}/embedded-systems-with-ai` },
+  { id: 'fs', title: 'Full Stack Development with AI', category: 'Full Stack', icon: Code2, duration: '8–10 months', level: 'Beginner to advanced', modules: '8 modules, 40 sessions', blurb: 'Build and deploy React and Node.js apps with LLM-powered features.', tools: ['HTML & CSS', 'Git & GitHub', 'VS Code'], url: `${base}/full-stack-development-with-ai` },
+  { id: 'sp', title: 'Soft Skills & Placement Preparation', category: 'Career Prep', icon: MessagesSquare, duration: '3 months', level: 'All levels', modules: '9 modules, 45 sessions', blurb: 'Sharpen communication, your resume and interview performance.', tools: ['Mock interviews', 'Resume tools', 'Aptitude practice'], url: `${base}/soft-skills-placement-preparation` },
+];

@@ -1,0 +1,18 @@
+/* Blue taken from the Yantrix logo (approximate; confirm exact hex with the brand guide). Navy matches the site's theme colour. */
+:root {
+  --navy: #02040c;
+  --primary: #2563eb;
+  --primary-700: #1d4ed8;
+  --cyan: #38bdf8;
+  --ink: #0f1530;
+  --muted: #566080;
+  --line: #e1e6f3;
+  --tint: #eaf1ff;
+  --surface: #fff;
+  --radius: 12px;
+  --shadow: 0 10px 32px rgba(15, 30, 80, 0.13);
+  --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --maxw: 1200px;
+  --nav-h: 68px;
+}
