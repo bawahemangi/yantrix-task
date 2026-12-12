@@ -10,6 +10,7 @@ import './styles/home-redesign.css';
 import './styles/mega-menu.css';
 import './styles/hero-pick-path.css';
 import './styles/gallery-mous.css';
+import './styles/phase1-line-hero.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
