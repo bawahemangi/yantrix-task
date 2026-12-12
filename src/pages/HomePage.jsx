@@ -8,6 +8,7 @@ import TrendingSkills from '../components/TrendingSkills';
 import CourseFinder from '../components/CourseFinder';
 import FeaturedPrograms from '../components/FeaturedPrograms';
 import WhyYantrix from '../components/WhyYantrix';
+import LearningEnvironment from '../components/LearningEnvironment';
 import LearningMethodology from '../components/LearningMethodology';
 import LearnByDoing from '../components/LearnByDoing';
 import Mentors from '../components/Mentors';
@@ -55,6 +56,7 @@ export default function HomePage() {
         <StatsSection />
         <Reveal><WhyYantrix /></Reveal>
         <WaveDivider to="soft" />
+        <Reveal><LearningEnvironment /></Reveal>
         <Reveal><LearningMethodology /></Reveal>
         <Reveal><LearnByDoing /></Reveal>
         <Reveal><PlacementSupport /></Reveal>
