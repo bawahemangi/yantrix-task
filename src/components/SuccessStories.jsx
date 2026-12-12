@@ -1,62 +1,42 @@
-import { ArrowRight, Quote } from 'lucide-react';
-import { transitionStories, testimonials } from '../data/sections';
+import { MessageCircle, Sparkles } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 import SectionHeading from './ui/SectionHeading';
-import Carousel from './ui/Carousel';
-import Badge from './ui/Badge';
 import Reveal from './ui/Reveal';
 
+// VERIFY WITH YANTRIX: Replace this prepared placeholder once verified student testimonials are supplied.
 export default function SuccessStories() {
   return (
     <section className="section section--soft" id="success-stories" aria-labelledby="stories-h">
       <div className="container">
         <SectionHeading
           id="stories-h"
-          eyebrow="Learner Journeys"
-          title="From classroom fundamentals to career readiness"
-          subtitle="How structured practice, live projects, and mock interviews help learners build real confidence."
+          eyebrow="Learner Stories"
+          title="Real People. Real Progress. Real Careers."
+          subtitle="Verified learner stories and project showcases from Yantrix cohorts."
         />
 
-        <div className="stories-grid">
-          {transitionStories.map((s, idx) => (
-            <Reveal key={s.id} delay={idx * 50}>
-              <article className="story-card">
-                <div className="story-card__head">
-                  <div className="avatar avatar--sm" aria-hidden="true">{s.initials}</div>
-                  <div>
-                    <h3>{s.name}</h3>
-                    <Badge variant="tint">{s.track}</Badge>
-                  </div>
-                </div>
-                <div className="story-card__shift" aria-label={`Transition from ${s.before} to ${s.after}`}>
-                  <span className="story-card__before">{s.before}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                  <span className="story-card__after">{s.after}</span>
-                </div>
-                <p>{s.summary}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="testimonials-wrap">
-          <Carousel
-            items={testimonials}
-            ariaLabel="Learner testimonials"
-            renderItem={(t) => (
-              <blockquote className="testimonial-card">
-                <Quote size={28} className="testimonial-card__quote-icon" aria-hidden="true" />
-                <p className="testimonial-card__text">&ldquo;{t.quote}&rdquo;</p>
-                <footer className="testimonial-card__foot">
-                  <div className="avatar avatar--sm" aria-hidden="true">{t.initials}</div>
-                  <div>
-                    <strong>{t.name}</strong>
-                    <span>{t.course}</span>
-                  </div>
-                </footer>
-              </blockquote>
-            )}
-          />
-        </div>
+        <Reveal>
+          <div className="stories-placeholder">
+            <span className="stories-placeholder__icon" aria-hidden="true">
+              <Sparkles size={24} />
+            </span>
+            <h3>Verified learner stories coming soon</h3>
+            <p>
+              We publish only verified student testimonials and outcomes confirmed by our learners. Want to speak with our academic team or attend a live demo class to see how cohorts run?
+            </p>
+            <div className="stories-placeholder__cta">
+              <a className="btn btn--primary" href="#contact">Book a Free Demo</a>
+              <a
+                className="btn btn--ghost"
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <MessageCircle size={16} aria-hidden="true" /> Talk on WhatsApp
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

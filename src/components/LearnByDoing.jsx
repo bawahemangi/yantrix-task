@@ -1,49 +1,77 @@
-import { useState } from 'react';
-import { FolderGit2, CheckCircle2 } from 'lucide-react';
-import { projectTracks } from '../data/sections';
+import { CheckCircle2, Code2, Terminal } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
-import Tabs from './ui/Tabs';
 
-const trackTabs = projectTracks.map((t) => ({ id: t.id, label: t.label }));
+const buildPoints = [
+  'Translate concepts into working applications, dashboards, labs, or hardware builds.',
+  'Debug real errors alongside working mentors instead of copying static tutorials.',
+  'Organise clean repositories and documentation you can walk through in interviews.',
+];
 
 export default function LearnByDoing() {
-  const [activeTrack, setActiveTrack] = useState(projectTracks[0].id);
-  const current = projectTracks.find((t) => t.id === activeTrack) || projectTracks[0];
-
   return (
-    <section className="section" id="learn-by-doing" aria-labelledby="lbd-h">
+    <section className="section section--soft" id="learn-by-doing" aria-labelledby="lbd-h">
       <div className="container">
         <SectionHeading
           id="lbd-h"
-          eyebrow="Project-Based Learning"
-          title="Learn by doing, not just watching"
-          subtitle="Explore sample hands-on projects and deliverables you build across each Yantrix track."
+          eyebrow="Hands-On Practice"
+          title="Learn by Building. Grow by Doing."
+          subtitle="Every module reinforces fundamentals with real-world problem solving and guided implementation."
         />
 
-        <Tabs
-          tabs={trackTabs}
-          activeTab={activeTrack}
-          onChange={setActiveTrack}
-          ariaLabel="Project tracks"
-        />
-
-        <div className="projects-grid" role="tabpanel" aria-label={`${current.label} projects`}>
-          {current.projects.map((p) => (
-            <article key={p.title} className="project-card">
-              <div className="project-card__head">
-                <span className="card__icon"><FolderGit2 size={20} aria-hidden="true" /></span>
-                <span className="project-card__track">{current.label}</span>
+        <div className="devws">
+          {/* CSS Developer Workspace Visual (Code Window + Terminal + Browser Frame) */}
+          <div className="devws__visual" aria-hidden="true">
+            <div className="devws__code">
+              <div className="devws__bar">
+                <span /><span /><span />
+                <small><Code2 size={12} /> workspace</small>
               </div>
-              <h3>{p.title}</h3>
-              <p className="project-card__outcome">
-                <CheckCircle2 size={16} aria-hidden="true" />
-                <span>{p.outcome}</span>
-              </p>
-              <ul className="card__tools" aria-label="Tools used">
-                {p.tools.map((tool) => <li key={tool}>{tool}</li>)}
-              </ul>
-            </article>
-          ))}
+              <div className="devws__lines">
+                <span className="dl w1" />
+                <span className="dl w2" />
+                <span className="dl w3" />
+                <span className="dl w4" />
+                <span className="dl w2" />
+              </div>
+            </div>
+
+            <div className="devws__bottom">
+              <div className="devws__term">
+                <div className="devws__bar">
+                  <small><Terminal size={12} /> terminal</small>
+                </div>
+                <div className="devws__lines">
+                  <span className="dl dl--cyan w3" />
+                  <span className="dl w1" />
+                </div>
+              </div>
+
+              <div className="devws__browser">
+                <div className="devws__bar">
+                  <small>preview</small>
+                </div>
+                <div className="devws__preview-grid">
+                  <span className="pbox pbox--a" />
+                  <span className="pbox pbox--b" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="devws__copy">
+            <h3>Practical engineering from day one</h3>
+            <p>
+              Instead of passive slide-reading, you spend class and lab time writing code, running security checks, analysing datasets, or testing circuits with direct mentor feedback.
+            </p>
+            <ul className="devws__list">
+              {buildPoints.map((pt) => (
+                <li key={pt}>
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

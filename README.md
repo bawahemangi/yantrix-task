@@ -132,3 +132,11 @@ Because `src/data/mentors.js` references `/mentors/<slug>.png`, Vite serves thes
 ### Academic Collaboration & Placed Companies (`src/data/partners.js` & `src/data/placedCompanies.js`)
 - `src/data/partners.js`: Lists Yantrix's 3 verified MoU partner institutions (`JSPM RSCOE Polytechnic`, `PDEA COE, Hadapsar`, `JSPM's JIMS`). Optional partner logos can be placed in `src/assets/partners/<slug>.png` and imported into `partners.js`; until supplied, clean typographic wordmarks are shown.
 - `src/data/placedCompanies.js`: Currently exports `[]` because `yantrixtechnology.com` does not publish an explicit public list of placed-student companies or employer logos. When verified companies are added (with optional approved logos in `src/assets/placed/<slug>.png`), `<PlacedMarquee />` (`<LogoMarquee />`) automatically renders 1, 2, or 3 alternating marquee rows.
+
+### The Yantrix Line Map, Gallery & MoUs (`src/data/lineMap.js`, `src/data/gallery.js`, `src/data/mous.js`)
+- `src/data/lineMap.js`: Generates the 7 transit paths from `src/data/courses.js` via `buildTransitPath(y)`. To add a new course to the hero map:
+  1. Add the course object to `src/data/courses.js` with a unique `id` and `slug`.
+  2. Add a `lineStyles[id]` entry (`shortName`, `color`, `dash`) and a Y-coordinate slot in `ySlots` inside `src/data/lineMap.js`.
+- `src/data/gallery.js`: Real WebP photos in `src/assets/photos/` with `col`/`row` bento spans (`12`-column desktop grid), `w`/`h` dimensions, and neutral captions (`// VERIFY WITH YANTRIX`).
+- `src/data/mous.js`: 3 MoU poster WebPs (`mou-jspm-rscoe.webp`, `mou-jims.webp`, `mou-pdea.webp`) with exact printed names and locations (`// VERIFY WITH YANTRIX`).
+- **Demo Deployment**: `index.html` uses `<meta name="robots" content="noindex, nofollow" />` and the Vercel canonical/`og:url` (`https://yantrix-edtech.vercel.app/`) while in demo mode.

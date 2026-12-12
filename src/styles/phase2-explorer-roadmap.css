@@ -316,3 +316,236 @@
     transition: none !important;
   }
 }
+
+/* ============================================================================
+   PHASE 3: DEVELOPER WORKSPACE, 7-STEP INTERVIEW JOURNEY, PLACEHOLDER, FINAL CTA
+   ============================================================================ */
+.devws {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.devws__visual {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--navy);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  box-shadow: var(--shadow-lg);
+}
+.devws__code,
+.devws__term,
+.devws__browser {
+  border-radius: 12px;
+  background: rgba(15, 25, 56, 0.86);
+  border: 1px solid rgba(147, 197, 253, 0.16);
+  padding: 12px 14px;
+}
+.devws__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--muted-light);
+  font-size: 11.5px;
+}
+.devws__bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  opacity: 0.7;
+}
+.devws__bar small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+.devws__lines {
+  display: grid;
+  gap: 8px;
+}
+.dl {
+  height: 7px;
+  border-radius: 999px;
+  background: #3b82f6;
+}
+.dl--cyan { background: #38bdf8; }
+.dl.w1 { width: 64%; opacity: 0.85; }
+.dl.w2 { width: 88%; opacity: 0.65; }
+.dl.w3 { width: 52%; }
+.dl.w4 { width: 76%; opacity: 0.75; }
+
+.devws__bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.devws__preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pbox {
+  height: 32px;
+  border-radius: 8px;
+}
+.pbox--a { background: rgba(37, 99, 235, 0.45); }
+.pbox--b { background: rgba(56, 189, 248, 0.35); }
+
+.devws__copy h3 {
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.devws__copy p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.devws__list {
+  display: grid;
+  gap: 12px;
+}
+.devws__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15.5px;
+}
+.devws__list svg {
+  color: var(--primary);
+  flex: none;
+  margin-top: 3px;
+}
+
+/* 7-Step Interview Journey */
+.interview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.interview-card {
+  height: 100%;
+  padding: 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.interview-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.interview-card__num {
+  font: 800 18px var(--font-head);
+  color: var(--muted);
+}
+.interview-card h3 {
+  font-size: 17.5px;
+  margin-bottom: 6px;
+}
+.interview-card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Prepared Testimonials Placeholder */
+.stories-placeholder {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.stories-placeholder__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--primary);
+}
+.stories-placeholder p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+.stories-placeholder__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* Final Navy CTA Band */
+.final-cta {
+  padding: 64px 0;
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 1px solid var(--line-dark);
+}
+.final-cta__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.final-cta__eyebrow {
+  display: inline-block;
+  font: 700 12px var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-soft);
+  margin-bottom: 8px;
+}
+.final-cta__copy h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.final-cta__copy p {
+  color: var(--muted-light);
+  max-width: 52ch;
+}
+.final-cta__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 16px;
+  font-size: 14.5px;
+  color: #e2ebff;
+}
+.final-cta__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.final-cta__contact svg {
+  color: var(--accent);
+}
+.final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .devws { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .devws__bottom { grid-template-columns: 1fr; }
+}

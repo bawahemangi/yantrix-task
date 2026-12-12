@@ -20,6 +20,7 @@ import AboutCentres from '../components/AboutCentres';
 import CorporateAndResources from '../components/CorporateAndResources';
 import FaqSection from '../components/FaqSection';
 import ContactSection from '../components/ContactSection';
+import FinalCtaBand from '../components/FinalCtaBand';
 import Footer from '../components/Footer';
 import FloatingActions from '../components/FloatingActions';
 import Reveal from '../components/ui/Reveal';
@@ -68,6 +69,7 @@ export default function HomePage() {
         <Reveal><CorporateAndResources /></Reveal>
         <Reveal><FaqSection /></Reveal>
         <Reveal><ContactSection /></Reveal>
+        <FinalCtaBand />
       </main>
       <Footer />
       <FloatingActions />
