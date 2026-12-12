@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import AnnouncementBar from '../components/AnnouncementBar';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import AcademicCollaboration from '../components/AcademicCollaboration';
 import PlacedMarquee from '../components/PlacedMarquee';
 import StatsSection from '../components/StatsSection';
 import TrendingSkills from '../components/TrendingSkills';
@@ -12,6 +11,8 @@ import WhyYantrix from '../components/WhyYantrix';
 import LearningMethodology from '../components/LearningMethodology';
 import LearnByDoing from '../components/LearnByDoing';
 import Mentors from '../components/Mentors';
+import ActionGallery from '../components/ActionGallery';
+import MouSection from '../components/MouSection';
 import PlacementSupport from '../components/PlacementSupport';
 import SuccessStories from '../components/SuccessStories';
 import AboutCentres from '../components/AboutCentres';
@@ -45,7 +46,6 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero onBookDemo={() => setDemoOpen(true)} />
-        <AcademicCollaboration />
         <PlacedMarquee />
         <WaveDivider to="tint" />
         <Reveal><TrendingSkills /></Reveal>
@@ -59,6 +59,8 @@ export default function HomePage() {
         <Reveal><LearnByDoing /></Reveal>
         <Reveal><PlacementSupport /></Reveal>
         <Mentors />
+        <ActionGallery />
+        <MouSection />
         <Reveal><SuccessStories /></Reveal>
         <Reveal><AboutCentres /></Reveal>
         <Reveal><CorporateAndResources /></Reveal>
